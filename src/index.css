@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---------- Motion & usability layer ---------- */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-font-smoothing: antialiased; font-family: 'Poppins', system-ui, sans-serif; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-amber-400); outline-offset: 3px; }
+::selection { background: rgba(245,158,11,.35); color: #fff; }
+
+@keyframes kenburns { from { transform: scale(1.05) translate3d(0,0,0); } to { transform: scale(1.18) translate3d(-1.5%,-1%,0); } }
+.animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; will-change: transform; }
+
+@keyframes fadeDown { from { opacity:0; transform: translateY(-10px); } to { opacity:1; transform: translateY(0); } }
+.animate-fade-down { animation: fadeDown .35s cubic-bezier(.16,1,.3,1) forwards; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 38s linear infinite; width: max-content; }
+.marquee:hover .animate-marquee { animation-play-state: paused; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes shimmer { from { transform: translateX(-120%) skewX(-18deg); } to { transform: translateX(220%) skewX(-18deg); } }
+.shine { position: relative; overflow: hidden; }
+.shine::after { content:""; position:absolute; inset:0; width:40%; background: linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent); transform: translateX(-120%) skewX(-18deg); pointer-events:none; }
+.shine:hover::after { animation: shimmer 1s ease; }
+
+/* subtle woven-thread texture used on dark sections */
+.weave { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, rgba(255,255,255,.015) 0 1px, transparent 1px 6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* ===== Ashva Global 2.0 — 60 / 30 / 10 colour system =====
+   60%  Neutral  cream  #CDBF9B (cards #DDD2B6)  -> default page (light scope)
+   30%  Secondary navy  #2C3D68  -> navbar, hero, clientele, footer (.theme-navy scope)
+   10%  Accent   orange #FF7731  -> buttons & key highlights only
+   Existing class names are kept; the scale is inverted in light scope and
+   restored inside .theme-navy, so every text/background pair keeps its contrast. */
+@theme {
+  --color-ink:#1B2750; --color-on-accent:#1B2750;
+  /* light scope (default) */
+  --color-slate-50:#141D40;  --color-slate-100:#1B2750; --color-slate-200:#263460; --color-slate-300:#2F3F6B;
+  --color-slate-400:#34456F; --color-slate-500:#3A4870; --color-slate-600:#8F8157; --color-slate-700:#A39468;
+  --color-slate-800:#B3A47C; --color-slate-900:#DDD2B6; --color-slate-950:#CDBF9B;
+  /* accent: 400 = text-safe on cream, 500 = fill, 600 = hover */
+  --color-amber-300:#C9500F; --color-amber-400:#7F2A01; --color-amber-500:#FF7731; --color-amber-600:#FF8A4D;
+  --color-yellow-100:#C9500F; --color-yellow-200:#C9500F; --color-yellow-300:#FF7731; --color-yellow-400:#7F2A01; --color-yellow-500:#FF7731;
+  /* analogous blue family (gradients): 224° / 228° / 214° */
+  --color-blue-50:#EEF1F8; --color-blue-100:#DCE3F1; --color-blue-400:#6F8BC7; --color-blue-500:#4A66A8;
+  --color-blue-600:#2C3D68; --color-blue-900:#1B2748; --color-blue-950:#121A33;
+  --color-indigo-950:#1E2A55; --color-sky-950:#1A2D4D;
+  --font-sans:"Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif:"Playfair Display", ui-serif, Georgia, serif;
+}
+body { background-color: var(--color-slate-950); color: var(--color-slate-200); }
+@layer base {
+.theme-navy {
+  --color-ink:#F5F0E3;
+  --color-slate-50:#FBF8F1; --color-slate-100:#F5F0E3; --color-slate-200:#E3DCC8; --color-slate-300:#C9CFE0;
+  --color-slate-400:#B4BDD6; --color-slate-500:#A3AECB; --color-slate-600:#6B7AA6; --color-slate-700:#4A5C8C;
+  --color-slate-800:#3F5182; --color-slate-900:#2C3D68; --color-slate-950:#1B2748;
+  --color-amber-300:#FFC09A; --color-amber-400:#FF9A5C; --color-yellow-100:#FFE3D2; --color-yellow-200:#FFC09A;
+  --color-yellow-400:#FF9A5C;
+  background-color: var(--color-slate-950); color: var(--color-slate-300);
+}
+}
